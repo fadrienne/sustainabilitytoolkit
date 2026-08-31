@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" viewport="700x480" name="Content Blocks" subtitle="Section header, criterion card, overview table, footer" -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<div id="root" style="padding:20px;background:#fff"></div>
+<script type="text/babel">
+const {SectionHeader,CriterionCard,OverviewTable,DocFooter}=window.SustainabilityReadinessToolkitDesignSystem_b1b0d4;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <div>
+    <SectionHeader>Section 1 — Policy</SectionHeader>
+    <OverviewTable columns={['No.','Theme','Criteria covered']} rows={[['1','Management','Policy, monitoring, legal compliance'],['2','Waste','Sewage, solid waste, grease, chemicals']]} />
+    <div style={{height:20}}></div>
+    <CriterionCard number="1.1" standard="The company has a sustainable tourism policy appropriate to the size of the business."
+      fields={[{label:'What this means',value:'A written document describing your commitment to sustainability, visible to guests or available on request.'}]} />
+    <DocFooter theme="Theme 1: Management" page={3} total={12} />
+  </div>
+);
+</script>

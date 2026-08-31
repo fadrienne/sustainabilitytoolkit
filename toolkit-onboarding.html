@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toolkit + half-day onboarding — Sustainability Readiness Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C2A33; --ink-soft:#3C5559; --muted:#6E8285; --teal:#0F6E66;
+    --coral:#C25733; --base:#EDF1F0; --line:#D6DEDC; --line-strong:#B9C6C3;
+    --display:'Spectral',Georgia,serif; --body:'Hanken Grotesk',system-ui,-apple-system,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  @page{ margin:14mm; }
+  html,body{ background:var(--base); }
+  body{ font-family:var(--body); color:var(--ink); -webkit-font-smoothing:antialiased; -webkit-print-color-adjust:exact; print-color-adjust:exact; line-height:1.5; }
+  .page{ position:relative; max-width:760px; width:100%; padding:40px 52px 44px; margin:0 auto; background:var(--base); }
+  @media print{ html,body{background:#fff;} .page{max-width:none;padding:0;background:#fff;} .incl-item,.tier-detail,.proceed-row{break-inside:avoid;} }
+
+  .back{ display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:8pt; letter-spacing:1px; text-transform:uppercase; color:var(--teal); text-decoration:none; margin-bottom:22px; }
+  .back:hover{ color:var(--ink); }
+
+  .eyebrow{ font-family:var(--mono); font-size:7.8pt; font-weight:600; letter-spacing:2.4px; text-transform:uppercase; color:var(--ink-soft); }
+  .dtitle{ font-family:var(--display); font-weight:500; font-size:27pt; line-height:1.06; letter-spacing:-0.2px; margin-top:7px; }
+  .lead{ font-size:11pt; color:var(--ink-soft); margin-top:11px; max-width:15.5cm; }
+  .caption{ font-family:var(--mono); font-size:7.6pt; letter-spacing:0.4px; text-transform:uppercase; color:var(--muted); margin-top:8px; }
+
+  .block{ padding-top:24px; }
+  .block-head{ display:flex; align-items:center; gap:10pt; margin-bottom:12px; }
+  .block-head .eb{ font-family:var(--mono); font-size:7.6pt; font-weight:600; letter-spacing:2.4px; text-transform:uppercase; color:var(--teal); }
+  .block-head .rule{ flex:1; height:1pt; background:var(--line-strong); }
+
+  .incl{ list-style:none; }
+  .incl-item{ display:grid; grid-template-columns:auto 1fr; gap:12px; padding:9px 0; border-bottom:1pt solid var(--line); align-items:baseline; }
+  .incl-item:first-child{ border-top:1pt solid var(--line); }
+  .incl-item .mk{ font-family:var(--mono); font-size:9pt; color:var(--teal); font-weight:600; }
+  .incl-item .it-name{ font-weight:700; font-size:10pt; color:var(--ink); }
+  .incl-item .it-desc{ font-size:9pt; color:var(--ink-soft); margin-top:2px; }
+
+  .matrix{ width:100%; border-collapse:collapse; margin-top:2px; }
+  .matrix th,.matrix td{ text-align:right; padding:5pt 0; }
+  .matrix thead th{ font-family:var(--mono); font-size:7.4pt; font-weight:500; letter-spacing:0.6px; text-transform:uppercase; color:var(--muted); border-bottom:1pt solid var(--line); }
+  .matrix tbody th{ text-align:left; font-weight:600; font-size:9.5pt; color:var(--ink); }
+  .matrix tbody td{ font-family:var(--mono); font-size:10.5pt; font-weight:500; color:var(--ink); }
+  .matrix .lead-col{ width:34%; }
+
+  .steps{ list-style:none; counter-reset:s; }
+  .steps li{ counter-increment:s; position:relative; padding:7px 0 7px 30px; font-size:9.6pt; color:var(--ink-soft); }
+  .steps li::before{ content:counter(s); position:absolute; left:0; top:7px; font-family:var(--mono); font-size:8.5pt; font-weight:600; color:var(--teal); }
+
+  .note-box{ font-size:9.4pt; color:var(--ink-soft); background:rgba(15,110,102,0.06); border-left:2pt solid var(--teal); padding:11px 14px; margin-top:8px; }
+  .note-box b{ color:var(--ink); font-weight:600; }
+
+  .proceed-row{ margin-top:28px; padding-top:20px; border-top:1.4pt solid var(--ink); display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .proceed{ display:inline-flex; align-items:center; gap:8px; background:var(--coral); color:#fff; font-family:var(--body); font-weight:600; font-size:10.5pt; text-decoration:none; padding:11px 20px; border-radius:4px; transition:background .15s ease; }
+  .proceed:hover{ background:#a8472a; }
+  .proceed .arw{ font-size:11pt; }
+  .proceed-note{ font-size:8.6pt; color:var(--muted); }
+
+  .request{ margin-top:28px; padding-top:22px; border-top:1.4pt solid var(--ink); }
+  .request h2{ font-family:var(--display); font-weight:500; font-size:16pt; color:var(--ink); margin-bottom:4px; }
+  .request .intro{ font-size:9.2pt; color:var(--ink-soft); margin-bottom:16px; max-width:14.5cm; }
+  .field{ margin-bottom:13px; }
+  .field label{ display:block; font-family:var(--mono); font-size:7.4pt; letter-spacing:0.8px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px; }
+  .field input,.field select,.field textarea{ width:100%; font-family:var(--body); font-size:10pt; color:var(--ink); background:#fff; border:1px solid var(--line-strong); border-radius:4px; padding:10px 12px; outline:none; transition:border-color .15s ease; }
+  .field input:focus,.field select:focus,.field textarea:focus{ border-color:var(--teal); }
+  .field textarea{ resize:vertical; min-height:72px; }
+  .field-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:13px; }
+  .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .submit-row{ margin-top:18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .submit-btn{ display:inline-flex; align-items:center; gap:8px; background:var(--coral); color:#fff; font-family:var(--body); font-weight:600; font-size:10.5pt; border:none; cursor:pointer; padding:12px 22px; border-radius:4px; transition:background .15s ease; }
+  .submit-btn:hover{ background:#a8472a; }
+  .submit-btn:disabled{ opacity:0.6; cursor:default; }
+  .submit-note{ font-size:8.4pt; color:var(--muted); }
+  .form-msg{ margin-top:14px; font-size:9.6pt; line-height:1.5; padding:12px 14px; border-radius:4px; display:none; }
+  .form-msg.show{ display:block; }
+  .form-msg.ok{ background:rgba(15,110,102,0.08); border-left:2pt solid var(--teal); color:var(--ink); }
+  .form-msg.err{ background:rgba(194,87,51,0.09); border-left:2pt solid var(--coral); color:var(--ink); }
+  .form-msg a{ color:var(--teal); }
+
+
+  .pg-foot{ display:flex; justify-content:space-between; gap:16px; font-family:var(--mono); font-size:9px; letter-spacing:0.6px; text-transform:uppercase; color:var(--muted); margin-top:34px; padding-top:14px; border-top:1pt solid var(--line); }
+
+  @media screen and (max-width:820px){
+    .page{ padding:24px 18px 38px; }
+    .dtitle{ font-size:23px; }
+    .lead{ font-size:14px; max-width:none; }
+    .incl-item .it-name{ font-size:13px; } .incl-item .it-desc{ font-size:12.5px; }
+    .matrix thead th{ font-size:8.5px; } .matrix tbody th{ font-size:12.5px; } .matrix tbody td{ font-size:13px; } .matrix .lead-col{ width:42%; }
+    .steps li{ font-size:13px; }
+    .note-box{ font-size:12.5px; }
+    .proceed{ font-size:14px; } .proceed-note{ font-size:11px; }
+    .pg-foot{ flex-direction:column; gap:5px; }
+  }
+</style>
+</head>
+<body>
+<section class="page">
+  <a class="back" href="/">&larr; All packages</a>
+  <div class="eyebrow">Package 02</div>
+  <h1 class="dtitle">Toolkit + half-day onboarding</h1>
+  <p class="lead">Everything in the toolkit, plus a half-day session where I walk your team through the readiness process, work through each criterion with you, and set up your evidence folder. It is the difference between a blank page and a running start.</p>
+
+  <div class="block">
+    <div class="block-head"><span class="eb">What's included</span><span class="rule"></span></div>
+    <ul class="incl">
+      <li class="incl-item"><span class="mk">01</span><div><div class="it-name">The full toolkit</div><div class="it-desc">User Guide, Certification Readiness Plan, eight theme documents covering all 24 Must criteria, and six fillable templates. The complete Package 01.</div></div></li>
+      <li class="incl-item"><span class="mk">02</span><div><div class="it-name">Half-day onboarding session</div><div class="it-desc">On-site or virtual. We walk through the readiness process together, work through each criterion, and set up your evidence folder so your team starts aligned rather than guessing.</div></div></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><span class="eb">Price</span><span class="rule"></span></div>
+    <table class="matrix">
+      <thead><tr><th class="lead-col"></th><th>Small</th><th>Medium</th><th>Large</th></tr></thead>
+      <tbody><tr><th>Toolkit + onboarding</th><td>5,500</td><td>8,500</td><td>13,000</td></tr></tbody>
+    </table>
+    <div class="caption">Small under 10 rooms &nbsp;·&nbsp; Medium 10 to 25 &nbsp;·&nbsp; Large 25 to 50 &nbsp;·&nbsp; all prices in SCR</div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><span class="eb">What happens next</span><span class="rule"></span></div>
+    <ol class="steps">
+      <li>You send your request with your property size and whether you want the session on-site or virtual.</li>
+      <li>I confirm and send your payment details.</li>
+      <li>We schedule the session and you receive the toolkit straight away.</li>
+    </ol>
+    <div class="note-box">Good if you would rather not start from a blank page. The session gets your team aligned on <b>day one</b>, so the work that follows is faster and the evidence holds together.</div>
+  </div>
+
+  <div class="request" id="request">
+    <h2>Request this package</h2>
+    <p class="intro">No payment is taken here. Send your details and I will reply with payment details and what happens next.</p>
+    <form id="reqform">
+      <input type="hidden" name="access_key" value="2b4c6088-e83b-432a-b783-9be8b9993595">
+      <input type="hidden" name="subject" value="New request: Toolkit + Onboarding">
+      <input type="hidden" name="from_name" value="Sustainability Toolkit offer page">
+      <input type="hidden" name="package" value="Toolkit + half-day onboarding">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <div class="field-row">
+        <div class="field"><label>Your name</label><input type="text" name="name" required></div>
+        <div class="field"><label>Property name</label><input type="text" name="property" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Email</label><input type="email" name="email" required></div>
+        <div class="field"><label>Property size</label>
+          <select name="size" required>
+            <option value="" disabled selected>Select...</option>
+            <option>Small (under 10 rooms)</option>
+            <option>Medium (10 to 25 rooms)</option>
+            <option>Large (25 to 50 rooms)</option>
+            <option>More than 50 rooms</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Session preference</label>
+        <select name="session" required>
+          <option value="" disabled selected>Select...</option>
+          <option>On-site</option>
+          <option>Virtual</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field"><label>Anything to add (optional)</label><textarea name="message"></textarea></div>
+      <div class="submit-row">
+        <button type="submit" class="submit-btn">Send request <span class="arw">&rarr;</span></button>
+      </div>
+      <div class="form-msg" id="formmsg"></div>
+    </form>
+  </div>
+
+  <div class="pg-foot">
+    <span>Sustainable Seychelles is a voluntary, GSTC-recognised certification programme</span>
+    <span>francescaadrienne.com</span>
+  </div>
+</section>
+<script>
+  (function(){
+    var form = document.getElementById('reqform');
+    if(!form) return;
+    var msg = document.getElementById('formmsg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = form.querySelector('.submit-btn');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      msg.className = 'form-msg';
+      var data = new FormData(form);
+      fetch('https://api.web3forms.com/submit', { method:'POST', body:data })
+        .then(function(r){ return r.json(); })
+        .then(function(out){
+          if(out.success){
+            form.reset();
+            form.querySelector('.submit-row').style.display = 'none';
+            msg.innerHTML = 'Thank you. Your request has been sent and I will be in touch shortly.';
+            msg.className = 'form-msg show ok';
+          } else { throw new Error(out.message || 'error'); }
+        })
+        .catch(function(){
+          msg.innerHTML = 'Something went wrong sending the form. Please email me directly at <a href="mailto:connect@francescaadrienne.com">connect@francescaadrienne.com</a> and I will pick it up.';
+          msg.className = 'form-msg show err';
+          btn.disabled = false; btn.innerHTML = 'Send request <span class="arw">&rarr;</span>';
+        });
+    });
+  })();
+</script>
+
+</body>
+</html>

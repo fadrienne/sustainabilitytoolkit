@@ -1,0 +1,240 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/content/**",
+              "components/core/**",
+              "components/feedback/**",
+              "ui_kits/toolkit-documents/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Century Gothic|Poppins))/i]",
+        "message": "Font not provided by the design system. Available: Century Gothic, Poppins."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|disabled|onClick|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, disabled, onClick, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|ghost)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CriterionField'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|key|ref|className|style|children)$/]",
+        "message": "<CriterionField> doesn't accept that prop. Declared props: label, value."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DocFooter'] > JSXAttribute > JSXIdentifier[name!=/^(?:theme|page|total|key|ref|className|style|children)$/]",
+        "message": "<DocFooter> doesn't accept that prop. Declared props: theme, page, total."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OverviewTable'] > JSXAttribute > JSXIdentifier[name!=/^(?:columns|rows|key|ref|className|style|children)$/]",
+        "message": "<OverviewTable> doesn't accept that prop. Declared props: columns, rows."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|key|ref|className|style|children)$/]",
+        "message": "<SectionHeader> doesn't accept that prop. Declared props: children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatusBadge'] > JSXAttribute > JSXIdentifier[name!=/^(?:status|compact|key|ref|className|style|children)$/]",
+        "message": "<StatusBadge> doesn't accept that prop. Declared props: status, compact."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatusBadge'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:red|amber|green)$/]",
+        "message": "<StatusBadge> status must be one of 'red' | 'amber' | 'green'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|key|ref|className|style|children)$/]",
+        "message": "<Tag> doesn't accept that prop. Declared props: children."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "CriterionField": {
+        "replaces": []
+      },
+      "DocFooter": {
+        "replaces": []
+      },
+      "OverviewTable": {
+        "replaces": []
+      },
+      "SectionHeader": {
+        "replaces": []
+      },
+      "StatusBadge": {
+        "replaces": []
+      },
+      "Tag": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--border-rule",
+      "--border-subtle",
+      "--font-body",
+      "--font-display",
+      "--ink-000",
+      "--ink-600",
+      "--ink-900",
+      "--line-normal",
+      "--line-relaxed",
+      "--line-tight",
+      "--link",
+      "--link-hover",
+      "--max-content-width",
+      "--radius-md",
+      "--radius-sm",
+      "--rule-width",
+      "--size-body",
+      "--size-doc-subtitle",
+      "--size-doc-title",
+      "--size-field-label",
+      "--size-h1",
+      "--size-h2",
+      "--size-h3",
+      "--size-meta",
+      "--size-section-header",
+      "--size-tagline",
+      "--space-1",
+      "--space-10",
+      "--space-12",
+      "--space-16",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--status-amber",
+      "--status-amber-bg",
+      "--status-green",
+      "--status-green-bg",
+      "--status-red",
+      "--status-red-bg",
+      "--surface-brand",
+      "--surface-brand-strong",
+      "--surface-page",
+      "--surface-tint",
+      "--teal-100",
+      "--teal-700",
+      "--teal-900",
+      "--text-body",
+      "--text-heading",
+      "--text-meta",
+      "--text-on-brand",
+      "--tracking-wide",
+      "--weight-bold",
+      "--weight-regular"
+    ],
+    "tokenKinds": {
+      "--teal-900": "color",
+      "--teal-700": "color",
+      "--teal-100": "color",
+      "--ink-900": "color",
+      "--ink-600": "color",
+      "--ink-000": "color",
+      "--status-red": "color",
+      "--status-amber": "color",
+      "--status-green": "color",
+      "--status-red-bg": "color",
+      "--status-amber-bg": "color",
+      "--status-green-bg": "color",
+      "--text-heading": "font",
+      "--text-body": "font",
+      "--text-meta": "font",
+      "--text-on-brand": "font",
+      "--surface-page": "color",
+      "--surface-tint": "color",
+      "--surface-brand": "color",
+      "--surface-brand-strong": "color",
+      "--border-rule": "color",
+      "--border-subtle": "color",
+      "--link": "color",
+      "--link-hover": "color",
+      "--font-display": "font",
+      "--font-body": "font",
+      "--size-doc-title": "spacing",
+      "--size-doc-subtitle": "spacing",
+      "--size-tagline": "spacing",
+      "--size-section-header": "spacing",
+      "--size-field-label": "spacing",
+      "--size-body": "spacing",
+      "--size-meta": "spacing",
+      "--size-h1": "spacing",
+      "--size-h2": "spacing",
+      "--size-h3": "spacing",
+      "--weight-regular": "font",
+      "--weight-bold": "font",
+      "--line-tight": "other",
+      "--line-normal": "other",
+      "--line-relaxed": "other",
+      "--tracking-wide": "font",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--space-10": "spacing",
+      "--space-12": "spacing",
+      "--space-16": "spacing",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--rule-width": "spacing",
+      "--max-content-width": "spacing"
+    },
+    "fontFamilies": [
+      "Century Gothic",
+      "Poppins"
+    ]
+  }
+}

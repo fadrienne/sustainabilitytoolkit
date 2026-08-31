@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustainability Readiness Toolkit — Offer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C2A33;
+    --ink-soft:#3C5559;
+    --muted:#6E8285;
+    --teal:#0F6E66;
+    --coral:#C25733;
+    --base:#EDF1F0;
+    --surface:#FFFFFF;
+    --line:#D6DEDC;
+    --line-strong:#B9C6C3;
+    --display:'Spectral',Georgia,serif;
+    --body:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  @page{ margin:14mm; }
+
+  html,body{ background:var(--base); }
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+    line-height:1.5;
+  }
+
+  .page{
+    position:relative;
+    max-width:840px;
+    width:100%;
+    padding:56px 52px 44px;
+    margin:0 auto;
+    background:var(--base);
+  }
+
+  @media print{
+    html,body{ background:#fff; }
+    .page{ max-width:none; width:auto; padding:0; margin:0; background:#fff; }
+    .pkg,.route,.theme,.cta,.thesis,.footnotes,.hero{ break-inside:avoid; }
+  }
+
+  /* ---------- masthead ---------- */
+  .mast{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding-bottom:6pt;
+    border-bottom:1.4pt solid var(--ink);
+  }
+  .mast .name{
+    font-family:var(--mono);
+    font-size:8pt;
+    font-weight:600;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .mast .loc{
+    font-family:var(--mono);
+    font-size:7.5pt;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:7.6pt;
+    font-weight:600;
+    letter-spacing:2.4px;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-top:10pt; }
+  .hero .eyebrow{ color:var(--ink-soft); }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:28pt;
+    line-height:1.06;
+    letter-spacing:-0.2px;
+    margin-top:7pt;
+    max-width:16.4cm;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--teal);
+  }
+  .hero .sub{
+    font-size:10.4pt;
+    color:var(--ink-soft);
+    max-width:15.4cm;
+    margin-top:7pt;
+  }
+
+  /* ---------- section frame ---------- */
+  .sec{ padding-top:9pt; }
+  .sec-head{
+    display:flex;
+    align-items:center;
+    gap:10pt;
+    margin-bottom:9pt;
+  }
+  .sec-head .rule{
+    flex:1;
+    height:1pt;
+    background:var(--line-strong);
+  }
+
+  .body-copy{
+    font-size:10pt;
+    color:var(--ink-soft);
+    max-width:16.2cm;
+  }
+
+  /* ---------- two routes ---------- */
+  .routes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9mm;
+    margin-top:3pt;
+  }
+  .route .rt-label{
+    font-family:var(--body);
+    font-weight:700;
+    font-size:10.4pt;
+    color:var(--ink);
+    padding-bottom:5pt;
+    margin-bottom:7pt;
+    border-bottom:1pt solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:7pt;
+  }
+  .route.alt .rt-label{ color:var(--teal); border-bottom-color:var(--teal); }
+  .route .dot{
+    width:6pt;height:6pt;border-radius:50%;
+    background:var(--muted);
+    flex:none;
+  }
+  .route.alt .dot{ background:var(--coral); }
+  .route p{
+    font-size:9.5pt;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- themes index (signature) ---------- */
+  .themes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:9mm;
+    row-gap:0;
+    border-top:1pt solid var(--line);
+    margin-top:2pt;
+  }
+  .theme{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:9pt;
+    align-items:baseline;
+    padding:3.5pt 0;
+    border-bottom:1pt solid var(--line);
+  }
+  .theme .num{
+    font-family:var(--mono);
+    font-size:9pt;
+    font-weight:600;
+    color:var(--teal);
+  }
+  .theme .tname{
+    font-weight:700;
+    font-size:9.6pt;
+    color:var(--ink);
+  }
+  .theme .tdesc{
+    font-size:8.5pt;
+    color:var(--muted);
+    margin-top:1pt;
+    line-height:1.25;
+  }
+  .contains{
+    font-size:9pt;
+    color:var(--ink-soft);
+    margin-top:6pt;
+    max-width:16.4cm;
+  }
+  .contains b{ color:var(--ink); font-weight:600; }
+
+  .thesis{
+    margin-top:7pt;
+    border-top:1.2pt solid var(--ink);
+    border-bottom:1.2pt solid var(--ink);
+    padding:8pt 0;
+  }
+  .thesis p{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:12.5pt;
+    line-height:1.32;
+    color:var(--ink);
+    max-width:15.6cm;
+  }
+  .thesis em{ font-style:italic; color:var(--teal); }
+
+  /* ---------- pricing ---------- */
+  .price-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:21pt;
+    letter-spacing:-0.2px;
+    color:var(--ink);
+  }
+  .size-key{
+    font-family:var(--mono);
+    font-size:7.8pt;
+    letter-spacing:0.4px;
+    color:var(--muted);
+    margin-top:5pt;
+    text-transform:uppercase;
+  }
+
+  .pkg{
+    border-top:1.4pt solid var(--ink);
+    padding:10pt 0 11pt;
+  }
+  .pkg-top{
+    display:flex;
+    align-items:baseline;
+    gap:10pt;
+    margin-bottom:4pt;
+  }
+  .pkg-num{
+    font-family:var(--mono);
+    font-size:9pt;
+    font-weight:600;
+    color:var(--teal);
+    padding-top:1pt;
+  }
+  .pkg-name{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:13.5pt;
+    color:var(--ink);
+    flex:1;
+  }
+  .pkg-desc{
+    font-size:9.2pt;
+    color:var(--ink-soft);
+    max-width:13.2cm;
+    margin-bottom:8pt;
+  }
+
+  /* price matrix */
+  .matrix{ width:100%; border-collapse:collapse; }
+  .matrix th,.matrix td{ text-align:right; padding:3.4pt 0; }
+  .matrix thead th{
+    font-family:var(--mono);
+    font-size:7.4pt;
+    font-weight:500;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    color:var(--muted);
+    border-bottom:1pt solid var(--line);
+  }
+  .matrix tbody th{
+    text-align:left;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:9pt;
+    color:var(--ink);
+  }
+  .matrix tbody td{
+    font-family:var(--mono);
+    font-size:10pt;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .matrix .row-rule td, .matrix .row-rule th{ border-bottom:1pt solid var(--line); }
+  .matrix .lead{ width:34%; }
+  .matrix .tier-note{
+    text-align:left;
+    font-family:var(--body);
+    font-weight:400;
+    font-size:7.7pt;
+    color:var(--muted);
+    padding-top:0;
+    padding-bottom:6pt;
+  }
+  .sub-row{ font-weight:400 !important; }
+
+  .secondary{
+    font-family:var(--mono);
+    font-size:7.6pt;
+    letter-spacing:0.3px;
+    color:var(--muted);
+    margin-top:6pt;
+  }
+  .secondary b{ color:var(--ink-soft); font-weight:600; }
+
+  .buy-row{
+    margin-top:11pt;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    flex-wrap:wrap;
+  }
+  .buy-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--coral);
+    color:#fff;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:10pt;
+    letter-spacing:0.2px;
+    text-decoration:none;
+    padding:9px 17px;
+    border-radius:4px;
+    transition:background .15s ease;
+  }
+  .buy-btn:hover{ background:#a8472a; }
+  .buy-btn .arw{ font-size:11pt; line-height:1; }
+  .buy-note{ font-size:8.4pt; color:var(--muted); }
+  .tier-summary{ font-size:8.6pt; color:var(--ink-soft); margin-top:7pt; max-width:13.5cm; }
+
+  .footnotes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9mm;
+    border-top:1pt solid var(--line);
+    margin-top:9pt;
+    padding-top:8pt;
+  }
+  .footnotes .fn-label{
+    font-family:var(--mono);
+    font-size:7.4pt;
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:3pt;
+  }
+  .footnotes p{ font-size:8.6pt; color:var(--ink-soft); }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    margin-top:11pt;
+    background:var(--ink);
+    color:#EAF0EE;
+    padding:13pt 15pt 14pt;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:14pt;
+  }
+  .cta .cta-eyebrow{
+    font-family:var(--mono);
+    font-size:7.6pt;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--coral);
+  }
+  .cta h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:15pt;
+    color:#fff;
+    margin-top:5pt;
+    line-height:1.2;
+  }
+  .cta p{
+    font-size:8.8pt;
+    color:#BFD0CD;
+    max-width:11.4cm;
+    margin-top:5pt;
+  }
+  .cta .contact{
+    text-align:right;
+    flex:none;
+  }
+  .cta .contact .ch{
+    font-family:var(--mono);
+    font-size:7pt;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#7FA09B;
+    margin-bottom:4pt;
+  }
+  .cta .contact a,.cta .contact span{
+    display:block;
+    font-family:var(--mono);
+    font-size:9pt;
+    color:#fff;
+    text-decoration:none;
+    line-height:1.7;
+  }
+  .cta .contact .coral{ color:var(--coral); }
+
+  .pg-foot{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:34px;
+    padding-top:14px;
+    border-top:1pt solid var(--line);
+  }
+
+  /* ---------- mobile / responsive (screen only; PDF uses print media) ---------- */
+  @media screen and (max-width:820px){
+    html,body{ background:var(--base); }
+    .page{ padding:30px 18px 38px; }
+
+    .mast{ flex-wrap:wrap; gap:3px 12px; }
+
+    .hero{ padding-top:14px; }
+    .hero h1{ font-size:26px; line-height:1.1; max-width:none; }
+    .hero .sub{ font-size:14px; max-width:none; }
+    .body-copy{ font-size:13.5px; max-width:none; }
+
+    .sec{ padding-top:20px; }
+
+    .routes{ grid-template-columns:1fr; gap:18px; }
+    .route p{ font-size:13px; }
+
+    .themes{ grid-template-columns:1fr; }
+    .contains{ font-size:12.5px; max-width:none; }
+
+    .thesis{ margin-top:18px; padding:13px 0; }
+    .thesis p{ font-size:16px; max-width:none; }
+
+    .price-head h2{ font-size:22px; }
+    .size-key{ font-size:9px; }
+
+    .pkg{ padding:14px 0 16px; }
+    .pkg-name{ font-size:16px; }
+    .pkg-desc{ font-size:12.5px; max-width:none; }
+
+    .matrix thead th{ font-size:8.5px; }
+    .matrix tbody th{ font-size:12px; }
+    .matrix tbody td{ font-size:12.5px; }
+    .matrix .lead{ width:40%; }
+    .matrix .tier-note{ font-size:10.5px; }
+
+    .footnotes{ grid-template-columns:1fr; gap:16px; }
+    .footnotes p{ font-size:12px; }
+
+    .cta{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:14px;
+      padding:18px 18px 20px;
+    }
+    .cta h3{ font-size:18px; }
+    .cta p{ font-size:12.5px; max-width:none; }
+    .cta .contact{ text-align:left; }
+    .cta .contact a,.cta .contact span{ font-size:12px; }
+
+    .pg-foot{ flex-direction:column; gap:5px; margin-top:24px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="hero">
+    <div class="eyebrow">Sustainability Readiness Toolkit</div>
+    <h1>A practical route to <em>Sustainable Seychelles</em> certification</h1>
+    <p class="sub">Built for properties without a dedicated sustainability officer, a large budget, or prior certification experience. It works through all 24 Must criteria and the eight themes the assessment covers, with the templates and evidence structure your assessor expects.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">Why certification is worth more now</span>
+      <span class="rule"></span>
+    </div>
+    <p class="body-copy">Certification has become the entry ticket to the operators and platforms that fill Seychelles rooms. Booking.com now gives its sustainability label and search filter only to properties that hold a recognised third-party certification, and major European operators such as TUI require certification to a GSTC-recognised standard in their hotel contracts. Sustainable Seychelles is the national, GSTC-recognised standard, and full certification is the level at which that international recognition applies.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">Two ways to get there</span>
+      <span class="rule"></span>
+    </div>
+    <div class="routes">
+      <div class="route">
+        <div class="rt-label"><span class="dot"></span>The usual route</div>
+        <p>Hire a consultant on retainer or assign a full-time staff member, then spend months interpreting the criteria, building the documentation, and hoping the evidence holds up on assessment day. It works, but it is slow and costly, and most small and mid-size properties never start because of it.</p>
+      </div>
+      <div class="route alt">
+        <div class="rt-label"><span class="dot"></span>With the toolkit</div>
+        <p>The same destination from the other direction. The interpretation is already done, the documentation is already structured, and the evidence folder is laid out for you. You add your property's details and work through it at your own pace, with or without a session from me.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="thesis">
+    <p>Most of what the assessment asks for, a well-run property is already doing. The toolkit turns that work into the <em>evidence an assessor signs off</em>, and gives you a clear order to do it in.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">What the assessment covers</span>
+      <span class="rule"></span>
+    </div>
+    <div class="themes">
+      <div class="theme"><span class="num">01</span><div><div class="tname">Management</div><div class="tdesc">Policy, monitoring, and legal compliance</div></div></div>
+      <div class="theme"><span class="num">02</span><div><div class="tname">Waste</div><div class="tdesc">Sewage, solid waste, grease, chemicals, hazardous materials</div></div></div>
+      <div class="theme"><span class="num">03</span><div><div class="tname">Water</div><div class="tdesc">Conservation planning and monitoring</div></div></div>
+      <div class="theme"><span class="num">04</span><div><div class="tname">Energy</div><div class="tdesc">Conservation planning and monitoring</div></div></div>
+      <div class="theme"><span class="num">05</span><div><div class="tname">Staff</div><div class="tdesc">Equal opportunities, labour practices, environmental awareness</div></div></div>
+      <div class="theme"><span class="num">06</span><div><div class="tname">Conservation</div><div class="tdesc">Zoning, wildlife, protected areas, natural and historic sites</div></div></div>
+      <div class="theme"><span class="num">07</span><div><div class="tname">Community</div><div class="tdesc">Public access and community relations</div></div></div>
+      <div class="theme"><span class="num">08</span><div><div class="tname">Guests</div><div class="tdesc">Heritage, protected areas, and responsible behaviour</div></div></div>
+    </div>
+    <p class="contains">Every theme document gives you <b>plain-language guidance</b> on each standard, the <b>minimum actions</b> for each criterion, <b>low-cost ways</b> to meet it, <b>ready-to-use logs and checklists</b>, <b>staff responsibility assignments</b>, the <b>records your assessor needs</b>, and an <b>evidence-folder guide</b> for assessment day.</p>
+  </div>
+
+  <div class="sec" style="padding-top:40px;">
+    <div class="price-head">
+      <h2>Packages and pricing</h2>
+      <div class="size-key">Small under 10 rooms &nbsp;·&nbsp; Medium 10 to 25 &nbsp;·&nbsp; Large 25 to 50 &nbsp;·&nbsp; all prices in SCR</div>
+    </div>
+  </div>
+
+  <!-- PACKAGE 1 -->
+  <div class="pkg" style="margin-top:11pt;">
+    <div class="pkg-top">
+      <span class="pkg-num">01</span>
+      <span class="pkg-name">Toolkit only</span>
+    </div>
+    <p class="pkg-desc">The complete 17-document toolkit, delivered digitally: the User Guide, the Certification Readiness Plan, eight theme documents, and six fillable templates.</p>
+    <table class="matrix">
+      <thead><tr><th class="lead"></th><th>Small</th><th>Medium</th><th>Large</th></tr></thead>
+      <tbody>
+        <tr><th>Digital (PDF / Word)</th><td>2,500</td><td>4,500</td><td>7,500</td></tr>
+      </tbody>
+    </table>
+    <!-- Get this Package leads to the package detail page. -->
+    <div class="buy-row">
+      <a class="buy-btn" href="/toolkit-only">Get this Package <span class="arw">&rarr;</span></a>
+    </div>
+  </div>
+
+  <!-- PACKAGE 2 -->
+  <div class="pkg">
+    <div class="pkg-top">
+      <span class="pkg-num">02</span>
+      <span class="pkg-name">Toolkit + half-day onboarding</span>
+    </div>
+    <p class="pkg-desc">The full toolkit plus a half-day on-site or virtual session to walk your team through the readiness process, explain each criterion, and set up your evidence folder.</p>
+    <table class="matrix">
+      <thead><tr><th class="lead"></th><th>Small</th><th>Medium</th><th>Large</th></tr></thead>
+      <tbody>
+        <tr><th>Digital + Onboarding</th><td>5,500</td><td>8,500</td><td>13,000</td></tr>
+      </tbody>
+    </table>
+    <div class="buy-row">
+      <a class="buy-btn" href="/toolkit-onboarding">Get this Package <span class="arw">&rarr;</span></a>
+    </div>
+  </div>
+
+  <!-- PACKAGE 3 -->
+  <div class="pkg">
+    <div class="pkg-top">
+      <span class="pkg-num">03</span>
+      <span class="pkg-name">Toolkit + onboarding + support</span>
+    </div>
+    <p class="pkg-desc">The full toolkit and onboarding session, plus a review of your evidence before you submit and check-ins as you work toward certification.</p>
+    <table class="matrix">
+      <thead><tr><th class="lead"></th><th>Small</th><th>Medium</th><th>Large</th></tr></thead>
+      <tbody>
+        <tr><th>Toolkit + support</th><td>12,000</td><td>18,000</td><td>25,000</td></tr>
+      </tbody>
+    </table>
+    <div class="buy-row">
+      <a class="buy-btn" href="/toolkit-support">Get this Package <span class="arw">&rarr;</span></a>
+    </div>
+  </div>
+
+  <div class="footnotes">
+    <div>
+      <div class="fn-label">Properties above 50 rooms</div>
+      <p>Pricing is provided on request. Get in touch to discuss your property's specific requirements.</p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <div class="cta-eyebrow">Get started</div>
+      <h3>Pick the package that fits, and begin this week.</h3>
+      <p>Toolkit-only orders are fulfilled straight away. Onboarding and support packages begin right after you order.</p>
+    </div>
+    <div class="contact">
+      <div class="ch">Francesca Adrienne</div>
+      <a class="coral" href="mailto:connect@francescaadrienne.com">connect@francescaadrienne.com</a>
+      <span>2836805</span>
+      <span>Victoria, Seychelles</span>
+    </div>
+  </div>
+
+  <div class="pg-foot">
+    <span>Sustainable Seychelles is a voluntary, GSTC-recognised certification programme</span>
+    <span>francescaadrienne.com</span>
+  </div>
+</section>
+
+</body>
+</html>

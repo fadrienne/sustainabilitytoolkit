@@ -1,0 +1,22 @@
+@font-face{font-family:'Century Gothic';src:local('Century Gothic');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Century Gothic';src:local('Century Gothic Bold'),local('Century Gothic');font-weight:700;font-style:normal;font-display:swap;}
+:root{
+--font-display:'Poppins','Century Gothic',CenturyGothic,AppleGothic,'Futura',sans-serif;
+--font-body:'Poppins','Century Gothic',CenturyGothic,AppleGothic,'Futura',sans-serif;
+--size-doc-title:34px;
+--size-doc-subtitle:22px;
+--size-tagline:15px;
+--size-section-header:17px;
+--size-field-label:15px;
+--size-body:16px;
+--size-meta:13px;
+--size-h1:40px;
+--size-h2:28px;
+--size-h3:20px;
+--weight-regular:400;
+--weight-bold:700;
+--line-tight:1.2; /* @kind other */
+--line-normal:1.5; /* @kind other */
+--line-relaxed:1.7; /* @kind other */
+--tracking-wide:0.04em;
+}
